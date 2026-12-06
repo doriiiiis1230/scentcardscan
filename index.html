@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soul Color & Sensory Geometry Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Subtle Ambient Aura Background -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="aura-orb orb-1"></div>
+        <div class="aura-orb orb-2"></div>
+        <div class="aura-orb orb-3"></div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="app-header">
+        <span class="subtitle">Phygital Scent & Soul Kiosk</span>
+        <h1 class="main-title"><span class="title-sparkle">🎨</span> Soul Color Psychology Analyzer</h1>
+        <p class="description">Scan your colored geometric scent card to explore four color psychology insights and tailored fragrance pairings</p>
+    </header>
+
+    <!-- Main Interactive Container -->
+    <main class="card-container">
+
+        <!-- Step 1: Upload or Camera Capture -->
+        <div id="upload-section" class="section-box">
+            <!-- Interactive Mood Warm-up -->
+            <div class="mood-interactive-bar">
+                <div class="mood-bar-header">
+                    <span>✨ Pre-Coloring Warm-Up: Pick your preferred color mood today</span>
+                </div>
+                <div class="mood-pills" role="group" aria-label="Color Mood Selection">
+                    <button type="button" class="mood-pill active" onclick="selectMood('warm', this)">
+                        <span class="mood-dot" style="background-color: #EA580C;"></span>Warm Vitality
+                    </button>
+                    <button type="button" class="mood-pill" onclick="selectMood('calm', this)">
+                        <span class="mood-dot" style="background-color: #4D7C0F;"></span>Serene Calm
+                    </button>
+                    <button type="button" class="mood-pill" onclick="selectMood('mystic', this)">
+                        <span class="mood-dot" style="background-color: #6D28D9;"></span>Deep Intuition
+                    </button>
+                    <button type="button" class="mood-pill" onclick="selectMood('free', this)">
+                        <span class="mood-dot" style="background-color: #D97706;"></span>Free Spirit
+                    </button>
+                </div>
+                <div id="moodPreviewTip" class="mood-preview-tip">
+                    <strong>Warm Vitality:</strong> Favoring warm tones (red, orange, yellow) often reflects outgoing drive and expressive warmth, pairing well with bright fruity or citrus scents.
+                </div>
+            </div>
+
+            <button type="button" id="openCameraBtn" class="camera-btn" onclick="openCameraWithFlash()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-camera" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Open Camera / Upload Scent Card Photo</span>
+            </button>
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)">
+            <p class="hint-text">Explore your unique imaginative style</p>
+
+            <!-- Quick Links to Fragrance & Geometry Cards -->
+            <div class="quick-catalog-box">
+                <div class="quick-catalog-header">
+                    <span class="quick-catalog-title">Fragrance Guide & Geometric Scent Cards</span>
+                    <a href="scent-cards.html" class="quick-catalog-link">View All 10 →</a>
+                </div>
+                <div class="quick-scent-grid">
+                    <a href="scent-detail.html?scent=wood-sage-sea-salt" class="quick-scent-chip">
+                        <span>Wood Sage & Sea Salt</span>
+                        <span class="chip-arrow">→</span>
+                    </a>
+                    <a href="scent-detail.html?scent=english-pear-freesia" class="quick-scent-chip">
+                        <span>English Pear & Freesia</span>
+                        <span class="chip-arrow">→</span>
+                    </a>
+                    <a href="scent-detail.html?scent=lime-basil-mandarin" class="quick-scent-chip">
+                        <span>Lime Basil & Mandarin</span>
+                        <span class="chip-arrow">→</span>
+                    </a>
+                    <a href="scent-detail.html?scent=peony-blush-suede" class="quick-scent-chip">
+                        <span>Peony & Blush Suede</span>
+                        <span class="chip-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Scanning Animation -->
+        <div id="loading-section" class="section-box loading-box hidden">
+            <div class="scanner-frame">
+                <img id="previewImage" class="preview-img" alt="Preview">
+                <div class="laser-line"></div>
+                <span class="scanning-badge">Analyzing 4 color dimensions...</span>
+            </div>
+            <p class="loading-text">Scanning...</p>
+        </div>
+
+        <!-- Step 3: 4-Dimensional Color Psychology Result -->
+        <div id="result-section" class="result-box hidden">
+            <div class="result-header">
+                <span id="resultMBTI" class="mbti-badge">Soul Archetype</span>
+                <h2 id="resultTitle" class="result-title">“Archetype Title”</h2>
+            </div>
+
+            <!-- Extracted Color Swatches -->
+            <div class="swatch-group">
+                <h3 class="section-label">Extracted Color Swatches</h3>
+                <div class="swatches-container" id="colorSwatches"></div>
+            </div>
+
+            <!-- 4 Behavioral Indicators List (Short Titles) -->
+            <div class="dimension-list" id="dimensionList">
+                <!-- Dimension 1 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <span class="dimension-title">1. Primary & Accent Hues</span>
+                        <span class="dimension-tag" id="tagDim1">Outer & Inner</span>
+                    </div>
+                    <p class="dimension-text" id="textDim1"></p>
+                </div>
+
+                <!-- Dimension 2 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <span class="dimension-title">2. Lightness & Saturation</span>
+                        <span class="dimension-tag" id="tagDim2">Emotional Tension</span>
+                    </div>
+                    <p class="dimension-text" id="textDim2"></p>
+                </div>
+
+                <!-- Dimension 3 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <span class="dimension-title">3. Border & Stroke Flow</span>
+                        <span class="dimension-tag" id="tagDim3">Action Style</span>
+                    </div>
+                    <p class="dimension-text" id="textDim3"></p>
+                </div>
+
+                <!-- Dimension 4 -->
+                <div class="dimension-card">
+                    <div class="dimension-header">
+                        <span class="dimension-title">4. Realism & Imagination</span>
+                        <span class="dimension-tag" id="tagDim4">Mental Association</span>
+                    </div>
+                    <p class="dimension-text" id="textDim4"></p>
+                </div>
+            </div>
+
+            <!-- Fragrance Combining Prescription -->
+            <div class="scent-prescription" id="scentAdvice"></div>
+
+            <button type="button" onclick="resetApp()" class="reset-btn">
+                Scan Another Scent Card
+            </button>
+        </div>
+
+    </main>
+
+    <canvas id="analysisCanvas" class="hidden"></canvas>
+
+    <footer class="app-footer">
+        <div class="footer-nav">
+            <a href="index.html">Color Psychology Analysis</a>
+            <a href="scent-cards.html">10 Geometric Scent Cards</a>
+            <a href="scent-detail.html?scent=wood-sage-sea-salt">Sample Scent Guide</a>
+        </div>
+        <span>Phygital Color Psychology & Scent System © 2026</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

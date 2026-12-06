@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragrance Guide & Geometric Scent Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="aura-orb orb-1"></div>
+        <div class="aura-orb orb-2"></div>
+        <div class="aura-orb orb-3"></div>
+    </div>
+
+    <nav class="top-nav-bar" aria-label="Page Navigation">
+        <a href="index.html" class="nav-pill-btn">← Back to Color Analyzer</a>
+        <a href="scent-cards.html" class="nav-pill-btn">All 10 Scent Cards →</a>
+    </nav>
+
+    <main class="detail-container">
+        <section class="scent-hero">
+            <span id="scentFamilyBadge" class="scent-family-badge">Fragrance Family</span>
+            <h1 id="scentZhTitle" class="scent-zh-title">Fragrance Name</h1>
+            <span id="scentEnTitle" class="scent-en-title">English Name</span>
+            <p id="scentStory" class="scent-story"></p>
+        </section>
+
+        <section class="notes-grid" aria-label="Fragrance Notes">
+            <div class="note-card">
+                <div class="note-stage">Top Note</div>
+                <div id="topNoteName" class="note-name"></div>
+                <p id="topNoteDesc" class="note-desc"></p>
+            </div>
+            <div class="note-card">
+                <div class="note-stage">Heart Note</div>
+                <div id="heartNoteName" class="note-name"></div>
+                <p id="heartNoteDesc" class="note-desc"></p>
+            </div>
+            <div class="note-card">
+                <div class="note-stage">Base Note</div>
+                <div id="baseNoteName" class="note-name"></div>
+                <p id="baseNoteDesc" class="note-desc"></p>
+            </div>
+        </section>
+
+        <section class="geometry-showcase" aria-label="Geometric Scent Card">
+            <span class="section-label">Matching Geometric Scent Card · Sensory Geometry Card</span>
+            <div class="geometry-layout">
+                <div class="card-frame-box">
+            <img id="scentCardImg" src="" alt="Geometric Scent Card" style="opacity: 0; transition: opacity 0.2s ease;">
+                    <span id="scentCardFileCaption" class="card-file-caption"></span>
+                </div>
+                <div class="geometry-meta">
+                    <h4>Scent Card Pattern Structure</h4>
+                    <p id="scentOuterShape"></p>
+                    <p id="scentInnerPattern"></p>
+                    <p id="scentGeometryNote"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pairing-section" aria-label="Recommended Scent Pairing">
+            <h4>Recommended Layering Pairings (Click to view guide & card)</h4>
+            <div id="scentPairings" class="pairing-pills"></div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-nav">
+            <a href="index.html">Color Psychology Analysis</a>
+            <a href="scent-cards.html">10 Geometric Scent Cards</a>
+        </div>
+        <span>Phygital Color Psychology & Scent System © 2026</span>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", renderScentDetailPage);
+    </script>
+</body>
+</html>

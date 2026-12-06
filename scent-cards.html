@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Geometric Scent Cards Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="aura-orb orb-1"></div>
+        <div class="aura-orb orb-2"></div>
+        <div class="aura-orb orb-3"></div>
+    </div>
+
+    <nav class="top-nav-bar" aria-label="Page Navigation">
+        <a href="index.html" class="nav-pill-btn">← Back to Color Analyzer</a>
+        <a href="scent-detail.html?scent=wood-sage-sea-salt" class="nav-pill-btn">Single Scent Detail →</a>
+    </nav>
+
+    <main class="detail-container">
+        <div class="scent-hero" style="margin-bottom: 14px; padding-bottom: 14px;">
+            <span class="scent-family-badge">Sensory Geometry Cards</span>
+            <h1 class="scent-zh-title">10 Fragrances & Geometric Scent Cards</h1>
+            <p class="scent-story">Select any fragrance to view its full scent notes and corresponding geometric scent card.</p>
+        </div>
+
+        <div id="allScentsGrid" class="all-scents-grid"></div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-nav">
+            <a href="index.html">Color Psychology Analysis</a>
+            <a href="scent-cards.html">10 Geometric Scent Cards</a>
+        </div>
+        <span>Phygital Color Psychology & Scent System © 2026</span>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", renderScentCardsGallery);
+    </script>
+</body>
+</html>
