@@ -439,7 +439,7 @@ function analyzeFourDimensions(img) {
     }
 
     const isStructured = safeBlackEdges >= directSpillEdges * 1.5;
-    const isNeonInDark = (lowLightPixels / totalPixels > 0.18) && (neonPixels > 180);
+    const isNeonInDark = (lowLightPixels / totalPixels > 0.32) && (neonPixels > 500);
     const isIntentionalHeavyBlack = (darkPixels / totalPixels > 0.38) && (coloredPixels < darkPixels * 0.45) && !isNeonInDark;
 
     const sortedChromatic = Object.entries(chromaticCounts).sort((a, b) => b[1] - a[1]);
@@ -516,37 +516,37 @@ function analyzeFourDimensions(img) {
 
     const summaryProfiles = {
         redOrange: {
-            mbti: "ENFJ / ESFP · Passionate Catalyst",
+            mbti: "Passionate Catalyst",
             title: "“Spark of Warm Energy”",
             scentHtml: "✨ <strong>Signature Pairing:</strong> Layer lively <strong>Lime Basil & Mandarin</strong> with sweet <strong>English Pear & Freesia</strong> to echo your bright vitality and warm magnetism.",
             scents: ["lime-basil-mandarin", "english-pear-freesia"]
         },
         yellow: {
-            mbti: "ENFP / ENTP · Inspiration Dreamer",
+            mbti: "Inspiration Dreamer",
             title: "“Free Spirit in Morning Light”",
             scentHtml: "✨ <strong>Signature Pairing:</strong> Pair bright <strong>English Pear & Freesia</strong> with pure <strong>Orange Blossom</strong> to highlight your curiosity, optimism, and creative sparks.",
             scents: ["english-pear-freesia", "orange-blossom"]
         },
         green: {
-            mbti: "ISFJ / INFJ · Natural Healer",
+            mbti: "Natural Healer",
             title: "“Keeper of the Forest Breeze”",
             scentHtml: "✨ <strong>Signature Pairing:</strong> Combine <strong>Wood Sage & Sea Salt</strong> with dewy <strong>Wild Bluebell</strong> for a soothing, gentle, and restorative aura.",
             scents: ["wood-sage-sea-salt", "wild-bluebell"]
         },
         blue: {
-            mbti: "INTJ / ISTJ · Calm Strategist",
+            mbti: "Calm Strategist",
             title: "“Architect of Deep Stillness”",
             scentHtml: "✨ <strong>Signature Pairing:</strong> Blend <strong>Wood Sage & Sea Salt</strong> with grounded <strong>Oud & Bergamot</strong> for calm clarity and understated depth.",
             scents: ["wood-sage-sea-salt", "oud-bergamot"]
         },
         purple: {
-            mbti: "INFP / INFJ · Intuitive Artist",
+            mbti: "Intuitive Artist",
             title: "“Seeker of Twilight Poetry”",
             scentHtml: "✨ <strong>Signature Pairing:</strong> Layer soft <strong>Peony & Blush Suede</strong> with warm <strong>Myrrh & Tonka</strong> to express romantic intuition and nuanced depth.",
             scents: ["peony-blush-suede", "myrrh-tonka"]
         },
         dark: {
-            mbti: "INTP / ISTP · Independent Minimalist",
+            mbti: "Independent Minimalist",
             title: "“Shaper of Steady Contours”",
             scentHtml: "✨ <strong>Signature Pairing:</strong> Pair deep <strong>Dark Amber & Ginger Lily</strong> with crisp <strong>Wood Sage & Sea Salt</strong> for an independent, clean, and layered presence.",
             scents: ["dark-amber-ginger-lily", "wood-sage-sea-salt"]
@@ -556,7 +556,7 @@ function analyzeFourDimensions(img) {
     let profile = summaryProfiles[primaryKey];
     if (isNeonInDark) {
         profile = {
-            mbti: "INTJ / ENTP · Contrast Trailblazer",
+            mbti: "Contrast Trailblazer",
             title: "“Bright Spark in the Night”",
             scentHtml: "✨ <strong>Signature Pairing:</strong> Layer bright <strong>Lime Basil & Mandarin</strong> over deep <strong>Oud & Bergamot</strong> to capture calm depth paired with bold contrast.",
             scents: ["lime-basil-mandarin", "oud-bergamot"]
